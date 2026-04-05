@@ -1,0 +1,82 @@
+/* Reset básico para evitar barras de rolagem desnecessárias */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.home {
+    /* Define que o corpo ocupa toda a altura da janela do navegador */
+    min-height: 100vh;
+    
+    /* Ativa o Flexbox */
+    display: flex;
+    
+    /* Centraliza horizontalmente */
+    justify-content: center;
+    
+    /* Centraliza verticalmente */
+    align-items: center;
+    
+    background-color: #ff8800; /* Cor de fundo apenas para contraste */
+}
+
+.container {
+    background-color: #cf7907;
+    padding: 30px 20px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 95%;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Reduzi o gap fixo para dar espaço ao crescimento individual */
+    margin: auto;
+}
+
+.cardapio-header {
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.botoes-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza o bloco de botões no meio do preto */
+    gap: 15px; 
+}
+
+.botao {
+    /* Controle de tamanho */
+    height: 60px; /* Altura fixa menor para permitir a expansão */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    background-color: #e09200;
+    color: #ffffff;
+    
+    text-decoration: none;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    
+    /* Transição suave para o efeito de crescer */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Efeito Hover (Expandir) */
+.botao:hover {
+    background-color: #dfa230; 
+    transform: scale(1.05); /* Aumenta o tamanho em 10% */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); /* Brilho leve ao redor */
+    z-index: 10; /* Garante que o botão que cresce fique "por cima" dos outros */
+}
+
+/* Efeito de clique */
+.botao:active {
+    transform: scale(0.95);
+}

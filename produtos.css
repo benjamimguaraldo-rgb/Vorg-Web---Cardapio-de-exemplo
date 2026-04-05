@@ -1,0 +1,136 @@
+/* RESET PROFISSIONAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #ff8800;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Evita scroll na página principal */
+}
+
+/* CONTAINER - AGORA OCUPA QUASE A TELA TODA */
+.container {
+    background-color: #cf7907;
+    padding: 20px;
+    border-radius: 20px;
+    width: 95%;        /* Quase a largura toda */
+    max-width: 600px;  /* Limite para não ficar largo demais no PC */
+    height: 95vh;      /* QUASE A TELA TODA VERTICALMENTE */
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #222;
+}
+
+/* HEADER */
+.cardapio-header {
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.btn-voltar {
+    color: #555;
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.cardapio-header h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+
+.cardapio-header p {
+    color: #666;
+}
+
+/* WRAPPER DE ITENS - CORRIGIDO PARA O SCALE FUNCIONAR */
+.itens-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden; /* Impede scroll horizontal no susto */
+    padding: 20px;      /* ESPAÇO PARA O SCALE NÃO SER ENGOLIDO */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Estilo da barra de scroll */
+.itens-wrapper::-webkit-scrollbar { width: 5px; }
+.itens-wrapper::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+
+/* CARD DO PRODUTO */
+.item-produto {
+    display: flex;
+    align-items: center;
+    background-color: #ffae00;
+    border-radius: 15px;
+    padding: 15px;
+    gap: 15px;
+    border: 1px solid #222;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+    
+    /* Previne que o scale corte em alguns navegadores */
+    backface-visibility: hidden;
+}
+
+/* HOVER - AGORA COM ESPAÇO PARA CRESCER */
+.item-produto:hover {
+    transform: scale(1.05); 
+    border-color: #444;
+    z-index: 99; /* Garante que fique acima dos outros ao crescer */
+}
+
+/* IMAGEM (DIV PRETA NA ESQUERDA) */
+.foto-placeholder {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    background-color: #a57100;
+    border: 1px dashed #333;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-placeholder span {
+    font-size: 8px;
+    color: #444;
+    text-align: center;
+}
+
+/* TEXTOS */
+.detalhes-produto {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.nome-txt {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.desc-txt {
+    color: #777;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.preco-txt {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
